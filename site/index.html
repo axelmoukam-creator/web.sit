@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Boutique TP - E-commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- EN-TÊTE -->
+    <header>
+        <div class="logo">TechStore TP</div>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Panier (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <!-- FILTRES PAR CATÉGORIE -->
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">Tous</button>
+        <button class="filter-btn" onclick="filterProducts('informatique', this)">Informatique</button>
+        <button class="filter-btn" onclick="filterProducts('audio', this)">Audio</button>
+        <button class="filter-btn" onclick="filterProducts('accessoires', this)">Accessoires</button>
+    </div>
+
+    <!-- CATALOGUE PRODUITS -->
+    <main class="container">
+        <div class="products-grid" id="products-grid">
+            <!-- Les produits sont injectés ici via JavaScript -->
+        </div>
+    </main>
+
+    <!-- PANIER LATÉRAL -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Votre Panier</h2>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Les articles du panier s'affichent ici -->
+            </div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total :</span>
+                    <span id="cart-total">0 FCFA</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Valider la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
